@@ -6,7 +6,7 @@
 
 > 本目录脚本参考并整理自 [missuo/doubaoime-uninstaller](https://github.com/missuo/doubaoime-uninstaller)（MIT License）。
 
-## 使用方法
+## 一键卸载命令
 
 ```bash
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/zfdang/macos-app-uninstall-script/main/doubaoime/uninstall.sh)"

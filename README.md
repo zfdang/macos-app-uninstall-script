@@ -16,6 +16,7 @@ Each subdirectory corresponds to one macOS application and provides a self-conta
 | **Doubao IME** | [`doubaoime/`](doubaoime/) | `bash -c "$(curl -fsSL https://raw.githubusercontent.com/zfdang/macos-app-uninstall-script/main/doubaoime/uninstall.sh)"` | Completely remove Doubao IME and all leftovers (adapted from [missuo/doubaoime-uninstaller](https://github.com/missuo/doubaoime-uninstaller)) |
 | **WeType (WeChat Input Method)** | [`wetype/`](wetype/) | `bash -c "$(curl -fsSL https://raw.githubusercontent.com/zfdang/macos-app-uninstall-script/main/wetype/uninstall.sh)"` | Remove WeType and its app-specific files. See the [WeType guide](wetype/README.md) for how to keep the user dictionary. |
 | **TablePlus** | [`tableplus/`](tableplus/) | `bash -c "$(curl -fsSL https://raw.githubusercontent.com/zfdang/macos-app-uninstall-script/main/tableplus/uninstall.sh)"` | Uninstall TablePlus and clean its cache. Use `--purge-data` to also remove saved connections and settings. |
+| **Typeless** | [`typeless/`](typeless/) | `bash -c "$(curl -fsSL https://raw.githubusercontent.com/zfdang/macos-app-uninstall-script/main/typeless/uninstall.sh)"` | Uninstall Typeless, including its local data. Use `--keep-data` to keep recordings and settings. |
 
 > **Tip:** All scripts support `--dry-run` (`-n`) to preview what will be removed before making any changes, and `--lang en|zh` to override the output language.
 
@@ -23,25 +24,7 @@ Each subdirectory corresponds to one macOS application and provides a self-conta
 
 ## Usage
 
-### Option 1: Run directly via `curl` (Recommended)
-
-```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/zfdang/macos-app-uninstall-script/main/<app-dir>/uninstall.sh)"
-```
-
-Preview items first with `--dry-run`:
-
-```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/zfdang/macos-app-uninstall-script/main/<app-dir>/uninstall.sh)" -- --dry-run
-```
-
-### Option 2: Clone and run locally
-
-```bash
-git clone https://github.com/zfdang/macos-app-uninstall-script.git
-cd macos-app-uninstall-script
-./<app-dir>/uninstall.sh
-```
+Run the command for your app from the table above. To preview the cleanup, append `-- --dry-run`. Open the app directory’s README to copy the command with the code block’s Copy button.
 
 ---
 

@@ -4,6 +4,14 @@
 
 Run the script as your normal user. Press Enter to continue or Ctrl+C to cancel after reviewing the file list. The script switches to another keyboard layout if WeType is active and then disables WeType. If macOS cannot do this automatically, remove WeType under **System Settings → Keyboard → Text Input → Edit** when prompted. The script asks for administrator access only if an installed copy requires it.
 
+## One-line command
+
+```bash
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/zfdang/macos-app-uninstall-script/main/wetype/uninstall.sh)"
+```
+
+## Run locally
+
 ```bash
 ./wetype/uninstall.sh --dry-run
 ./wetype/uninstall.sh --keep-data

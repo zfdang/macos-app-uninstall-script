@@ -16,6 +16,7 @@
 | **豆包输入法 (Doubao IME)** | [`doubaoime/`](doubaoime/) | `bash -c "$(curl -fsSL https://raw.githubusercontent.com/zfdang/macos-app-uninstall-script/main/doubaoime/uninstall.sh)"` | 卸载豆包输入法及全部残留（整理自 [missuo/doubaoime-uninstaller](https://github.com/missuo/doubaoime-uninstaller)） |
 | **微信输入法（WeType）** | [`wetype/`](wetype/) | `bash -c "$(curl -fsSL https://raw.githubusercontent.com/zfdang/macos-app-uninstall-script/main/wetype/uninstall.sh)"` | 卸载微信输入法并清理专有文件。保留用户词库的方法见[微信输入法说明](wetype/README.zh-CN.md)。 |
 | **TablePlus** | [`tableplus/`](tableplus/) | `bash -c "$(curl -fsSL https://raw.githubusercontent.com/zfdang/macos-app-uninstall-script/main/tableplus/uninstall.sh)"` | 卸载 TablePlus 并清理缓存。使用 `--purge-data` 可同时清理已保存的连接和设置。 |
+| **Typeless** | [`typeless/`](typeless/) | `bash -c "$(curl -fsSL https://raw.githubusercontent.com/zfdang/macos-app-uninstall-script/main/typeless/uninstall.sh)"` | 卸载 Typeless 及本地数据。使用 `--keep-data` 保留录音和设置。 |
 
 > **提示：** 所有脚本均支持 `--dry-run`（`-n`）预览待清理项，并支持 `--lang en|zh` 手动指定输出语言。
 
@@ -23,25 +24,7 @@
 
 ## 使用方法
 
-### 方式一：远程一键执行（推荐）
-
-```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/zfdang/macos-app-uninstall-script/main/<app-dir>/uninstall.sh)"
-```
-
-先预览待删除项（Dry Run，不执行删除）：
-
-```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/zfdang/macos-app-uninstall-script/main/<app-dir>/uninstall.sh)" -- --dry-run
-```
-
-### 方式二：克隆仓库到本地执行
-
-```bash
-git clone https://github.com/zfdang/macos-app-uninstall-script.git
-cd macos-app-uninstall-script
-./<app-dir>/uninstall.sh
-```
+运行上表中对应应用的命令。想先预览，在命令末尾加上 `-- --dry-run`。打开应用目录里的 README，即可用代码块右上角的复制按钮复制命令。
 
 ---
 
