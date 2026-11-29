@@ -14,6 +14,7 @@ Each subdirectory corresponds to one macOS application and provides a self-conta
 |---|---|---|---|
 | **Chatterfly (Tencent IME)** | [`chatterfly/`](chatterfly/) | `bash -c "$(curl -fsSL https://raw.githubusercontent.com/zfdang/macos-app-uninstall-script/main/chatterfly/uninstall.sh)"` | Completely remove Chatterfly IME, LaunchAgents, processes, and all leftovers |
 | **Doubao IME** | [`doubaoime/`](doubaoime/) | `bash -c "$(curl -fsSL https://raw.githubusercontent.com/zfdang/macos-app-uninstall-script/main/doubaoime/uninstall.sh)"` | Completely remove Doubao IME and all leftovers (adapted from [missuo/doubaoime-uninstaller](https://github.com/missuo/doubaoime-uninstaller)) |
+| **WeType (WeChat Input Method)** | [`wetype/`](wetype/) | `bash -c "$(curl -fsSL https://raw.githubusercontent.com/zfdang/macos-app-uninstall-script/main/wetype/uninstall.sh)"` | Remove WeType and its app-specific files. See the [WeType guide](wetype/README.md) for how to keep the user dictionary. |
 
 > **Tip:** All scripts support `--dry-run` (`-n`) to preview what will be removed before making any changes, and `--lang en|zh` to override the output language.
 
