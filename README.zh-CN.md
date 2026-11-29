@@ -14,6 +14,7 @@
 |---|---|---|---|
 | **Chatterfly（腾讯输入法）** | [`chatterfly/`](chatterfly/) | `bash -c "$(curl -fsSL https://raw.githubusercontent.com/zfdang/macos-app-uninstall-script/main/chatterfly/uninstall.sh)"` | 卸载 Chatterfly 输入法、LaunchAgents 后台服务及全部残留 |
 | **豆包输入法 (Doubao IME)** | [`doubaoime/`](doubaoime/) | `bash -c "$(curl -fsSL https://raw.githubusercontent.com/zfdang/macos-app-uninstall-script/main/doubaoime/uninstall.sh)"` | 卸载豆包输入法及全部残留（整理自 [missuo/doubaoime-uninstaller](https://github.com/missuo/doubaoime-uninstaller)） |
+| **微信输入法（WeType）** | [`wetype/`](wetype/) | `bash -c "$(curl -fsSL https://raw.githubusercontent.com/zfdang/macos-app-uninstall-script/main/wetype/uninstall.sh)"` | 卸载微信输入法并清理专有文件。保留用户词库的方法见[微信输入法说明](wetype/README.zh-CN.md)。 |
 
 > **提示：** 所有脚本均支持 `--dry-run`（`-n`）预览待清理项，并支持 `--lang en|zh` 手动指定输出语言。
 
