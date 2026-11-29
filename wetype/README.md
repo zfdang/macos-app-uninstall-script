@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-First switch to another input source and remove WeType under **System Settings → Keyboard → Text Input → Edit**. Run the script as your normal user. It asks for administrator access only if an installed copy requires it.
+First switch to another input source and remove WeType under **System Settings → Keyboard → Text Input → Edit**. Run the script as your normal user. Press Enter to continue or Ctrl+C to cancel after reviewing the file list. The script asks for administrator access only if an installed copy requires it.
 
 ```bash
 ./wetype/uninstall.sh --dry-run

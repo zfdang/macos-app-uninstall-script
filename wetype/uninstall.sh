@@ -144,9 +144,9 @@ if $dry_run; then
 fi
 
 if ! $confirmed; then
-    say "After removing the input source, type yes to continue. Use --yes for non-interactive removal." \
-        "移除输入法后，输入 yes 继续。非交互卸载请使用 --yes。"
-    if [ ! -t 1 ] || ! read -r answer </dev/tty || [ "$answer" != yes ]; then
+    say "After removing the input source, press Enter to continue or Ctrl+C to cancel. Use --yes for unattended removal." \
+        "移除输入法后，按回车继续，或按 Ctrl+C 取消。非交互卸载请使用 --yes。"
+    if [ ! -t 1 ] || ! read -r </dev/tty; then
         say "Uninstall cancelled." "已取消卸载。"
         exit 1
     fi
