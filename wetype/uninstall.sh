@@ -135,18 +135,16 @@ fi
 for path in ${app_paths[@]+"${app_paths[@]}"} ${data_paths[@]+"${data_paths[@]}"}; do
     printf '  %s\n' "$path"
 done
-say "Switch to another input source and remove WeType in System Settings → Keyboard → Text Input → Edit." \
-    "请先切到其他输入法，再到「系统设置 → 键盘 → 文本输入 → 编辑」移除微信输入法。"
-
 if $dry_run; then
+    say "Would disable any enabled WeType input sources." "将停用所有已启用的微信输入源。"
     say "Dry run complete. No changes were made." "预览结束，未执行卸载。"
     exit 0
 fi
 
 if ! $confirmed; then
-    say "After removing the input source, type yes to continue. Use --yes for non-interactive removal." \
-        "移除输入法后，输入 yes 继续。非交互卸载请使用 --yes。"
-    if [ ! -t 1 ] || ! read -r answer </dev/tty || [ "$answer" != yes ]; then
+    say "Press Enter to continue or Ctrl+C to cancel. Use --yes for unattended removal." \
+        "按回车继续，或按 Ctrl+C 取消。非交互卸载请使用 --yes。"
+    if [ ! -t 1 ] || ! read -r </dev/tty; then
         say "Uninstall cancelled." "已取消卸载。"
         exit 1
     fi
@@ -158,6 +156,95 @@ for app in ${app_paths[@]+"${app_paths[@]}"}; do
         break
     fi
 done
+
+# Use macOS Text Input Source Services in the current user's session.
+# macOS provides Ruby and Fiddle, so this does not need developer tools.
+disable_wetype_input_sources() {
+    /usr/bin/ruby - "$bundle_id" <<'RUBY'
+require 'fiddle/import'
+
+module InputSources
+  extend Fiddle::Importer
+  dlload '/System/Library/Frameworks/Carbon.framework/Carbon'
+  extern 'void* TISCreateInputSourceList(void*, char)'
+  extern 'void* TISCopyCurrentKeyboardInputSource()'
+  extern 'void* TISCopyCurrentASCIICapableKeyboardLayoutInputSource()'
+  extern 'void* TISGetInputSourceProperty(void*, void*)'
+  extern 'int TISSelectInputSource(void*)'
+  extern 'int TISDisableInputSource(void*)'
+  extern 'long CFArrayGetCount(void*)'
+  extern 'void* CFArrayGetValueAtIndex(void*, long)'
+  extern 'char CFStringGetCString(void*, char*, long, unsigned int)'
+  extern 'void CFRelease(void*)'
+
+  SOURCE_ID = Fiddle::Pointer.new(handler.sym('kTISPropertyInputSourceID')).ptr
+
+  def self.source_id(source)
+    return '' if source.null?
+    value = TISGetInputSourceProperty(source, SOURCE_ID)
+    buffer = "\0" * 1024
+    return '' if value.null? || CFStringGetCString(value, buffer, buffer.bytesize, 0x08000100) == 0
+    buffer.split("\0", 2).first.to_s
+  end
+
+  def self.with_enabled_sources
+    list = TISCreateInputSourceList(nil, 0)
+    raise 'Could not read enabled input sources' if list.null?
+    yield (0...CFArrayGetCount(list)).map { |index| CFArrayGetValueAtIndex(list, index) }
+  ensure
+    CFRelease(list) if list && !list.null?
+  end
+end
+
+bundle_id = ARGV.fetch(0)
+is_wetype = ->(source) do
+  id = InputSources.source_id(source)
+  id == bundle_id || id.start_with?(bundle_id + '.')
+end
+
+InputSources.with_enabled_sources do |sources|
+  targets = sources.select(&is_wetype)
+  next if targets.empty?
+
+  current = InputSources.TISCopyCurrentKeyboardInputSource
+  begin
+    raise 'No current keyboard input source' if current.null?
+    if is_wetype.call(current)
+      fallback = InputSources.TISCopyCurrentASCIICapableKeyboardLayoutInputSource
+      begin
+        if fallback.null? || is_wetype.call(fallback) || InputSources.TISSelectInputSource(fallback) != 0
+          raise 'Could not select a different keyboard layout'
+        end
+      ensure
+        InputSources.CFRelease(fallback) if fallback && !fallback.null?
+      end
+    end
+  ensure
+    InputSources.CFRelease(current) unless current.null?
+  end
+
+  # Disable input modes before the parent input method, then check the result.
+  targets.sort_by { |source| InputSources.source_id(source) == bundle_id ? 1 : 0 }.each do |source|
+    InputSources.TISDisableInputSource(source)
+  end
+end
+
+exit(InputSources.with_enabled_sources { |sources| sources.none?(&is_wetype) } ? 0 : 1)
+RUBY
+}
+
+if disable_wetype_input_sources; then
+    say "No enabled WeType input sources remain." "已确认没有启用的微信输入源。"
+else
+    say "Could not disable WeType automatically. Switch to another input source and remove WeType in System Settings → Keyboard → Text Input → Edit." \
+        "无法自动停用微信输入法。请切到其他输入法，再到「系统设置 → 键盘 → 文本输入 → 编辑」移除微信输入法。" >&2
+    if ! $confirmed; then
+        say "Press Enter after removing WeType there, or Ctrl+C to cancel." "手动移除后按回车继续，或按 Ctrl+C 取消。"
+        if ! read -r </dev/tty; then
+            exit 1
+        fi
+    fi
+fi
 
 # Limit process matching to the current user's executables inside verified bundles.
 processes="$(ps -axo uid=,pid=,comm=)"
