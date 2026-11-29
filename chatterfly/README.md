@@ -4,7 +4,7 @@
 
 One-click script to completely uninstall Tencent Chatterfly IME (`com.tencent.inputmethod.chatterfly`), stop its background LaunchAgents, and remove all system- and user-level leftover files on macOS.
 
-## Usage
+## One-line command
 
 ```bash
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/zfdang/macos-app-uninstall-script/main/chatterfly/uninstall.sh)"

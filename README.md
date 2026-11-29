@@ -24,25 +24,7 @@ Each subdirectory corresponds to one macOS application and provides a self-conta
 
 ## Usage
 
-### Option 1: Run directly via `curl` (Recommended)
-
-```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/zfdang/macos-app-uninstall-script/main/<app-dir>/uninstall.sh)"
-```
-
-Preview items first with `--dry-run`:
-
-```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/zfdang/macos-app-uninstall-script/main/<app-dir>/uninstall.sh)" -- --dry-run
-```
-
-### Option 2: Clone and run locally
-
-```bash
-git clone https://github.com/zfdang/macos-app-uninstall-script.git
-cd macos-app-uninstall-script
-./<app-dir>/uninstall.sh
-```
+Run the command for your app from the table above. To preview the cleanup, append `-- --dry-run`. Open the app directory’s README to copy the command with the code block’s Copy button.
 
 ---
 

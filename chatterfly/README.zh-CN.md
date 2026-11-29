@@ -4,7 +4,7 @@
 
 一键彻底卸载腾讯 Chatterfly 输入法（`com.tencent.inputmethod.chatterfly`），停止其后台 LaunchAgents 服务并清除所有系统级与用户级残留文件。
 
-## 使用方法
+## 一键卸载命令
 
 ```bash
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/zfdang/macos-app-uninstall-script/main/chatterfly/uninstall.sh)"

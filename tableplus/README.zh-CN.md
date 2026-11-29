@@ -2,6 +2,14 @@
 
 [English](README.md) | **简体中文**
 
+## 一键卸载命令
+
+```bash
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/zfdang/macos-app-uninstall-script/main/tableplus/uninstall.sh)"
+```
+
+## 本地运行
+
 ```bash
 ./tableplus/uninstall.sh --dry-run
 ./tableplus/uninstall.sh

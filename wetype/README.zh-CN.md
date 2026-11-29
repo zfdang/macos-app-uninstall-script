@@ -4,6 +4,14 @@
 
 请以当前用户运行脚本。看过待清理列表后，按回车继续，或按 Ctrl+C 取消。如果正在使用微信输入法，脚本会先切到其他键盘布局，再停用微信输入法。如果系统无法自动完成，按提示到「系统设置 → 键盘 → 文本输入 → 编辑」手动移除。只有移除需要管理员权限的安装时，脚本才会请求授权。
 
+## 一键卸载命令
+
+```bash
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/zfdang/macos-app-uninstall-script/main/wetype/uninstall.sh)"
+```
+
+## 本地运行
+
 ```bash
 ./wetype/uninstall.sh --dry-run
 ./wetype/uninstall.sh --keep-data

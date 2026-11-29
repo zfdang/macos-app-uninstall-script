@@ -6,7 +6,7 @@ One-click script to completely uninstall Doubao IME (`DoubaoIme`) and remove all
 
 > Adapted from [missuo/doubaoime-uninstaller](https://github.com/missuo/doubaoime-uninstaller) (MIT License).
 
-## Usage
+## One-line command
 
 ```bash
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/zfdang/macos-app-uninstall-script/main/doubaoime/uninstall.sh)"

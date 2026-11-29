@@ -24,25 +24,7 @@
 
 ## 使用方法
 
-### 方式一：远程一键执行（推荐）
-
-```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/zfdang/macos-app-uninstall-script/main/<app-dir>/uninstall.sh)"
-```
-
-先预览待删除项（Dry Run，不执行删除）：
-
-```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/zfdang/macos-app-uninstall-script/main/<app-dir>/uninstall.sh)" -- --dry-run
-```
-
-### 方式二：克隆仓库到本地执行
-
-```bash
-git clone https://github.com/zfdang/macos-app-uninstall-script.git
-cd macos-app-uninstall-script
-./<app-dir>/uninstall.sh
-```
+运行上表中对应应用的命令。想先预览，在命令末尾加上 `-- --dry-run`。打开应用目录里的 README，即可用代码块右上角的复制按钮复制命令。
 
 ---
 
