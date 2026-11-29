@@ -109,6 +109,7 @@ add_data() {
 
 add_data "$library/Caches/typeless"
 support="$library/Application Support"
+recent_dir="$support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments"
 if $keep_data; then
     for directory in "$support/Typeless" "$support/typeless" "$support/$bundle_id"; do
         for cache in Cache 'Code Cache' GPUCache; do
@@ -122,7 +123,6 @@ else
     add_data "$library/Preferences/$bundle_id.plist"
     add_data "$library/Preferences/com.typeless.plist"
     add_data "$library/Saved Application State/$bundle_id.savedState"
-    recent_dir="$support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments"
     for extension in sfl sfl2 sfl3 sfl4; do
         add_data "$recent_dir/$bundle_id.$extension"
     done
@@ -193,7 +193,14 @@ for app in ${app_paths[@]+"${app_paths[@]}"}; do
     fi
 done
 for path in ${data_paths[@]+"${data_paths[@]}"}; do
-    if has_direct_parent "$path"; then
+    has_direct_parent "$path" || continue
+    if [ "${path%/*}" = "$recent_dir" ]; then
+        if ! /bin/rm -f -- "$path" 2>/dev/null; then
+            warning="$(say 'Could not remove this recent-item record. Continuing:' \
+                '无法移除这条最近打开记录，继续卸载：')"
+            printf '%s %s\n' "$warning" "$path" >&2
+        fi
+    else
         /bin/rm -rf -- "$path"
     fi
 done

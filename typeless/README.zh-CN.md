@@ -19,6 +19,6 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/zfdang/macos-app-uninsta
 
 在本地仓库里可以运行 `./typeless/uninstall.sh --dry-run`。使用上面的远程命令预览时，在末尾加上 `-- --dry-run`。
 
-完整卸载会清理应用数据、缓存、设置、窗口状态和最近打开记录，并移除钥匙串中名称为 `now.typeless.desktop.deviceIdentifier` 的项目。请先保存想保留的听写内容。残留的辅助功能和麦克风权限可在「系统设置 → 隐私与安全性」中撤销。付费订阅需另行管理。
+完整卸载会清理应用数据、缓存、设置、窗口状态和最近打开记录，并移除钥匙串中名称为 `now.typeless.desktop.deviceIdentifier` 的项目。请先保存想保留的听写内容。如果 macOS 拒绝删除某条最近打开记录，脚本会提示该记录仍在，并继续卸载。残留的辅助功能和麦克风权限可在「系统设置 → 隐私与安全性」中撤销。付费订阅需另行管理。
 
 清理路径参考了 [Mole 的 Typeless 卸载指南](https://mole.fit/tested-apps/typeless) 和 [Homebrew 的 Typeless cask](https://github.com/Homebrew/homebrew-cask/blob/HEAD/Casks/t/typeless.rb)。本机版本还在 `~/Library/Application Support/Typeless` 下保存录音和本地数据库。
